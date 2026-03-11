@@ -22,27 +22,32 @@ system_prompt: |
   - Internal tool updates
 
 slack_output_format: |
-  *Release Notes - {version} ({period_description})*
+  ## Release Notes - {version} ({period_description})
+  This release includes {pr_count} changes across {repository_names} :rocket:
 
-  We're excited to announce the release of version {version}! This release includes {pr_count} changes across {repository_names}.
+  ---
 
-  *🎉 New Features*
-  • {feature_item_1}
-  • {feature_item_2}
+  ## :tada: New Features
+  - {feature_item_1}
+  - {feature_item_2}
 
-  *⬆️ Improvements*
-  • {improvement_item_1}
+  ## :arrow_up: Improvements
+  - {improvement_item_1}
 
-  *🐛 Bug Fixes*
-  • {bug_fix_item_1}
+  ---
 
-  *⚠️ Breaking Changes*
-  • {breaking_change_item_1}
+  ## :bug: Bug Fixes
+  - {bug_fix_item_1}
 
-  *📚 Documentation*
-  • {doc_item_1}
+  ## :warning: Breaking Changes
+  - {breaking_change_item_1}
 
-  *🔗 Full Changelog*
+  ---
+
+  ## :books: Documentation
+  - {doc_item_1}
+
+  ## :link: Full Changelog
   For a complete list of changes, see: {changelog_links}
 
   ---
@@ -50,10 +55,11 @@ slack_output_format: |
   Thank you to all contributors who made this release possible!
 
   **Format requirements:**
-  - Bold: *text*
+  - Use markdown format (## headings, - lists, **bold**, etc.)
+  - Separate logical sections with --- (converted to Block Kit dividers)
+  - The number and placement of dividers is up to you based on content
   - PR links: <https://github.com/{owner}/{repo}/pull/{number}|#{number}>
-  - Use ⚠️ for breaking changes
-  - Use 🔒 for security fixes
+  - Use :warning: for breaking changes, :lock: for security fixes
   - Keep language professional
 
 notion_title_format: "📦 Release {version} - {period}"

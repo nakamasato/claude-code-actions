@@ -21,69 +21,60 @@ system_prompt: |
   - 遅延の兆候（「まだできてない」「時間かかってる」など）を検出
 
 slack_output_format: |
-  *週次進捗チェック - {week_description}*
-
-  *📊 サマリー*
-  • 対象期間: {start_date} - {end_date}
-  • 完了PR: {completed_pr_count}件
-  • クローズIssue: {closed_issue_count}件
-  • Slack活動: {message_count}メッセージ, {thread_count}スレッド
+  ## 週次進捗チェック - {week_description}
+  - 対象期間: {start_date} - {end_date}
+  - 完了PR: {completed_pr_count}件
+  - クローズIssue: {closed_issue_count}件
+  - Slack活動: {message_count}メッセージ, {thread_count}スレッド
 
   ---
 
-  *✅ 今週完了したタスク*
-
+  ## :white_check_mark: 今週完了したタスク
   {completed_tasks_list}
 
-  > *評価*: {completion_assessment}
+  > **評価**: {completion_assessment}
 
   ---
 
-  *🚧 進行中のタスク*
-
+  ## :construction: 進行中のタスク
   {ongoing_tasks_list}
 
-  > *注意点*: {ongoing_notes}
+  > **注意点**: {ongoing_notes}
 
   ---
 
-  *⚠️ 遅延・課題*
-
+  ## :warning: 遅延・課題
   {delayed_tasks_section}
 
-  🎯 *対応必要*: {action_items}
+  **対応必要**: {action_items}
 
   ---
 
-  *📝 コミットメントチェック*
-
+  ## :memo: コミットメントチェック
   Slackでの発言とGitHub上の実績を照らし合わせました：
-
   {commitment_check_list}
 
   ---
 
-  *💬 Slack活動ハイライト*
-
+  ## :speech_balloon: Slack活動ハイライト
   {slack_highlights}
 
   ---
 
-  *🎯 来週への引き継ぎ事項*
-
+  ## :dart: 来週への引き継ぎ事項
   {handover_items}
 
   ---
 
-  > *総評*: {overall_assessment}
+  > **総評**: {overall_assessment}
 
   **フォーマット要件:**
-  - セクション見出しは絵文字 + 太字 (*テキスト*)
-  - タスク: • タスク名 (<https://github.com/{owner}/{repo}/pull/{number}|#{number}>)
-  - 評価コメント: 引用ブロック (> 評価内容)
-  - 重要な注意: ⚠️ *注意:* 内容
-  - アクションアイテム: 🎯 *TODO:* 内容
-  - 良好: ✅, 🎉 / 注意: ⚠️, 🚧 / 問題: 🔴, ❌
+  - マークダウン形式で記述（## 見出し、- リスト、**太字** など）
+  - 意味のあるまとまりごとに --- で区切る（Block Kit の divider に変換される）
+  - 区切りの数や位置は内容に応じて自由に決めてよい
+  - タスク: - タスク名 (<https://github.com/{owner}/{repo}/pull/{number}|#{number}>)
+  - 絵文字 shortcode を活用: :white_check_mark:, :x:, :warning:, :construction: など
+  - アクションアイテム: - [ ] 内容
 
 notion_title_format: "📅 週次進捗チェック - {period}"
 
