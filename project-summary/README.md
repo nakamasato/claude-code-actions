@@ -498,6 +498,104 @@ jobs:
 2. Install app to target organizations
 3. Use `actions/create-github-app-token` to generate token
 
+## CLI Usage
+
+The project summary tool can also be run as a standalone CLI outside of GitHub Actions.
+
+### Prerequisites
+
+- Node.js 20+
+- `gh` CLI installed and authenticated (for GitHub data collection)
+- API key for Anthropic or OpenAI
+
+### Install and Build
+
+```bash
+cd project-summary
+npm install
+npm run build
+```
+
+### Run
+
+```bash
+# Dry run (shows prompt without calling LLM)
+node dist/index.js \
+  --repos owner/repo1,owner/repo2 \
+  --period last-month \
+  --template monthly-report \
+  --dry-run
+
+# Full run with Anthropic
+node dist/index.js \
+  --repos owner/repo \
+  --period 2024-01 \
+  --template monthly-report \
+  --provider anthropic \
+  --api-key $ANTHROPIC_API_KEY \
+  --output slack \
+  --slack-token $SLACK_BOT_TOKEN \
+  --slack-channel C1234567890
+
+# Full run with OpenAI
+node dist/index.js \
+  --repos owner/repo \
+  --period last-7-days \
+  --template sprint-summary \
+  --provider openai \
+  --api-key $OPENAI_API_KEY \
+  --output slack \
+  --slack-token $SLACK_BOT_TOKEN \
+  --slack-channel C1234567890
+
+# Custom date range
+node dist/index.js \
+  --repos owner/repo \
+  --start-date 2024-01-01 \
+  --end-date 2024-03-31 \
+  --template release-notes \
+  --provider anthropic \
+  --api-key $ANTHROPIC_API_KEY \
+  --dry-run
+```
+
+### CLI Options
+
+| Option | Description | Default |
+|--------|-------------|---------|
+| `--repos` | Comma-separated repositories (`owner/repo`) | - |
+| `--slack-channels` | Comma-separated Slack channel IDs | - |
+| `--period` | Time period (`last-7-days`, `last-month`, `YYYY-MM`, etc.) | `last-month` |
+| `--start-date` | Start date (`YYYY-MM-DD`), alternative to `--period` | - |
+| `--end-date` | End date (`YYYY-MM-DD`), required with `--start-date` | - |
+| `--template` | Template name | `monthly-report` |
+| `--system-prompt` | Custom system prompt | - |
+| `--provider` | LLM provider (`anthropic` or `openai`) | `anthropic` |
+| `--api-key` | API key (or use `ANTHROPIC_API_KEY`/`OPENAI_API_KEY` env var) | - |
+| `--model` | Model override | Provider default |
+| `--output` | Output destinations (`slack`, `notion`, `slack,notion`) | `slack` |
+| `--slack-token` | Slack bot token for posting | - |
+| `--slack-channel` | Slack channel ID for posting | - |
+| `--notion-db-id` | Notion database ID | - |
+| `--notion-token` | Notion integration token | - |
+| `--dry-run` | Print prompt without calling LLM | `false` |
+
+### Development
+
+```bash
+# Run tests
+npm test
+
+# Run tests in watch mode
+npm run test:watch
+
+# Type check
+npm run typecheck
+
+# Build
+npm run build
+```
+
 ## Limitations
 
 - Maximum 500 PRs per repository

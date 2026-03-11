@@ -14,33 +14,40 @@ system_prompt: |
   - カテゴリは大まかに分けて2〜5個に分類
 
 slack_output_format: |
-  {month}月もお疲れ様です！ {repository_names} 活動サマリーです。合計{pr_count}のPRと{issue_count}のIssueが処理されました!
+  ## {month}月の活動サマリー
+  {repository_names} の活動まとめです。
+  合計 {pr_count} の PR と {issue_count} の Issue が処理されました :tada:
 
-  *主な成果*
+  ---
 
-  *{category_1}*
-  • {item_1} (<https://github.com/{owner}/{repo}/pull/{number}|#{number}>)
-  • {item_2} (<https://github.com/{owner}/{repo}/pull/{number}|#{number}>)
+  ## 主な成果
+  ### {category_1}
+  - {item_1} (<https://github.com/{owner}/{repo}/pull/{number}|#{number}>)
+  - {item_2} (<https://github.com/{owner}/{repo}/pull/{number}|#{number}>)
 
-  *{category_2}*
-  • {item_1} (<https://github.com/{owner}/{repo}/issues/{number}|#{number}>)
+  ### {category_2}
+  - {item_1} (<https://github.com/{owner}/{repo}/issues/{number}|#{number}>)
 
-  *Slack活動*
-  {channel_names}で{message_count}件のディスカッションがありました。
+  ---
 
-  *注目のトピック*
-  • {topic_1}
-  • {topic_2}
+  ## Slack活動
+  {channel_names} で {message_count} 件のディスカッションがありました。
+
+  **注目のトピック**
+  - {topic_1}
+  - {topic_2}
+
+  ---
 
   {closing_message}
 
   **フォーマット要件:**
-  - 太字: *テキスト*
+  - マークダウン形式で記述（## 見出し、- リスト、**太字** など）
+  - 意味のあるまとまりごとに --- で区切る（Block Kit の divider に変換される）
+  - 区切りの数や位置は内容に応じて自由に決めてよい
   - リンク: <URL|テキスト>
   - PR/Issueリンク: <https://github.com/{owner}/{repo}/pull/{number}|#{number}>
-  - リスト: • または -
-  - 適度に絵文字を使用
-  - セクション間は改行で区切る
+  - 適度に絵文字 shortcode を使用（:tada:, :white_check_mark:, :x: など）
 
 notion_title_format: "📊 {period}の月次レポート"
 

@@ -17,46 +17,57 @@ system_prompt: |
   Keep the tone professional but encouraging.
 
 slack_output_format: |
-  *Sprint Summary - {period_description}*
-
-  *Overview*
+  ## Sprint Summary - {period_description}
   Repositories: {repository_names}
   PRs Merged: {pr_count} | Issues Closed: {issue_count}
 
-  *Completed Work*
+  ---
 
-  *{category_1}*
-  • {item_1} (<https://github.com/{owner}/{repo}/pull/{number}|#{number}>)
-  • {item_2} (<https://github.com/{owner}/{repo}/pull/{number}|#{number}>)
+  ## Completed Work
+  ### {category_1}
+  - {item_1} (<https://github.com/{owner}/{repo}/pull/{number}|#{number}>)
+  - {item_2} (<https://github.com/{owner}/{repo}/pull/{number}|#{number}>)
 
-  *{category_2}*
-  • {item_1} (<https://github.com/{owner}/{repo}/issues/{number}|#{number}>)
+  ### {category_2}
+  - {item_1} (<https://github.com/{owner}/{repo}/issues/{number}|#{number}>)
 
-  *Sprint Metrics*
-  • Total commits: {commit_count}
-  • Code reviews completed: {review_count}
-  • Average PR size: {avg_pr_size} lines
+  ---
 
-  *Team Collaboration*
+  ## Sprint Metrics
+  - Total commits: {commit_count}
+  - Code reviews completed: {review_count}
+  - Average PR size: {avg_pr_size} lines
+
+  ---
+
+  ## Team Collaboration
   Slack activity in {channel_names}: {message_count} messages
-  • Key discussions: {topic_1}, {topic_2}
-  • Decisions made: {decision_count}
+  - Key discussions: {topic_1}, {topic_2}
+  - Decisions made: {decision_count}
 
-  *Blockers & Challenges*
+  ---
+
+  ## Blockers & Challenges
   {blockers_section}
 
-  *Technical Debt*
+  ---
+
+  ## Technical Debt
   {tech_debt_section}
 
-  *Next Sprint Focus*
+  ---
+
+  ## Next Sprint Focus
   {next_sprint_recommendations}
 
   **Format requirements:**
-  - Bold: *text*
+  - Use markdown format (## headings, - lists, **bold**, etc.)
+  - Separate logical sections with --- (converted to Block Kit dividers)
+  - The number and placement of dividers is up to you based on content
   - Links: <URL|text>
   - PR links: <https://github.com/{owner}/{repo}/pull/{number}|#{number}>
-  - Lists: • or -
   - Use `code` for technical terms
+  - Use emoji shortcodes (:white_check_mark:, :x:, etc.) as appropriate
 
 notion_title_format: "🎯 Sprint Summary - {period}"
 
